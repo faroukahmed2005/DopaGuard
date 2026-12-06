@@ -1,0 +1,15 @@
+<!-- @dsCard group="Focus Score" height=600 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>FocusScoreCard — preview</title></head>
+<body>
+<div id="root" class="dg-root"></div>
+<script>
+  var D = window.DopaGuard, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'dg-stack', style: { maxWidth: 400 } },
+    h(D.FocusScoreCard, { score: 78, yesterday: 71, avg3: 74, estimatedBy: 'Rules', stats: [{ value: '2h 10m', label: 'Limited apps' }, { value: '3 of 5', label: 'Tasks done' }, { value: '31', label: 'Unlocks' }] }),
+    h(D.FocusScoreCard, { score: 42, yesterday: 38, avg3: 40, estimatedBy: 'ML model v1' }),
+    h(D.FocusScoreCard, { score: 19, yesterday: 27, avg3: 25, estimatedBy: 'Rules' })));
+</script>
+</body>
+</html>

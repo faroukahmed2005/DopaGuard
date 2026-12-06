@@ -1,0 +1,13 @@
+<!-- @dsCard group="Focus Score" height=72 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>ScoreBadge — preview</title></head>
+<body>
+<div id="root" class="dg-root"></div>
+<script>
+  var D = window.DopaGuard, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'dg-row' },
+    h(D.ScoreBadge, { level: 'healthy' }), h(D.ScoreBadge, { level: 'moderate' }), h(D.ScoreBadge, { level: 'risk' })));
+</script>
+</body>
+</html>

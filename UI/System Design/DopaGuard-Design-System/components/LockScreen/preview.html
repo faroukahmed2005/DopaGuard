@@ -1,0 +1,24 @@
+<!-- @dsCard group="Lock" height=660 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>LockScreen — preview</title></head>
+<body>
+<div id="root" class="dg-root"></div>
+<script>
+  var D = window.DopaGuard, h = React.createElement;
+  function Demo() {
+    var ph = React.useState('idle'), sec = React.useState(30);
+    React.useEffect(function () {
+      if (ph[0] !== 'countdown') return;
+      var t = setInterval(function () { sec[1](function (s) { if (s <= 1) { clearInterval(t); ph[1]('idle'); return 30; } return s - 1; }); }, 1000);
+      return function () { clearInterval(t); };
+    }, [ph[0]]);
+    return h('div', { style: { display: 'flex', gap: 16, padding: 16, flexWrap: 'wrap', justifyContent: 'center' } },
+      h('div', { className: 'dg-phone' }, h(D.LockScreen, { variant: 'morning', appName: 'TikTok', bypassLeft: 3, phase: ph[0], seconds: sec[0], onBypass: function () { ph[1]('countdown'); }, onCancel: function () { ph[1]('idle'); sec[1](30); } })),
+      h('div', { className: 'dg-phone' }, h(D.LockScreen, { variant: 'limit', limit: 90, focusMode: true, bypassLeft: 1 },
+        h('div', { style: { width: '100%', textAlign: 'left', marginTop: 16 } }, h(D.SurveySheet, { apps: [{ app: 'TikTok', time: '1h 02m', value: 'wasted' }, { app: 'YouTube', time: '28m' }] })))));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>

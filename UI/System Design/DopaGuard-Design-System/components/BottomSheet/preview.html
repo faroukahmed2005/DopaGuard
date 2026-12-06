@@ -1,0 +1,15 @@
+<!-- @dsCard group="Overlays" height=440 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>BottomSheet — preview</title></head>
+<body>
+<div id="root" class="dg-root"></div>
+<script>
+  var D = window.DopaGuard, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'dg-phone', style: { height: 420 } },
+    h('div', { style: { padding: 20 } }, h(D.Skeleton, { lines: 4 })),
+    h(D.BottomSheet, { inline: true, title: 'Unlock Instagram?', description: 'You\'ve used 1h 26m of your 1h 30m limit. Take 5 more minutes, or call it a day.',
+      actions: [h(D.Button, { key: 1, variant: 'primary', fullWidth: true }, 'I\'m done for today'), h(D.Button, { key: 2, variant: 'secondary', fullWidth: true }, 'Give me 5 minutes')] })));
+</script>
+</body>
+</html>

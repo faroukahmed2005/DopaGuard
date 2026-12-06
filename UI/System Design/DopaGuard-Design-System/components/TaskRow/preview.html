@@ -1,0 +1,22 @@
+<!-- @dsCard group="Tasks" height=300 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>TaskRow — preview</title></head>
+<body>
+<div id="root" class="dg-root"></div>
+<script>
+  var D = window.DopaGuard, h = React.createElement;
+  function Demo() {
+    var d = React.useState([true, false, false]);
+    function t(i) { return function (v) { var n = d[0].slice(); n[i] = v; d[1](n); }; }
+    return h('div', { className: 'dg-stack', style: { maxWidth: 400, gap: 8 } },
+      h(D.StatusBanner, { variant: 'other', icon: 'lock-key-open', text: 'Add 1 more task to unlock your apps' }),
+      h(D.TaskRow, { title: 'Morning walk', time: '8:30 AM', duration: '20 min', priority: 'medium', done: d[0][0], onToggle: t(0) }),
+      h(D.TaskRow, { title: 'Finish dashboard UI', time: '10:00 AM', duration: '2h', priority: 'high', done: d[0][1], onToggle: t(1) }),
+      h(D.TaskRow, { title: 'Call grandma', duration: '15 min', priority: 'low', done: d[0][2], onToggle: t(2) }),
+      h('div', { style: { display: 'flex', gap: 8, marginTop: 8 } }, h(D.Button, { variant: 'secondary', size: 'sm', icon: 'sparkle' }, 'Auto-order with AI'), h(D.Button, { variant: 'primary', size: 'sm', icon: 'plus' }, 'Add task')));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>

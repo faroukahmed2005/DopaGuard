@@ -1,0 +1,15 @@
+<!-- @dsCard group="Loading" height=90 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Spinner — preview</title></head>
+<body>
+<div id="root" class="dg-root"></div>
+<script>
+  var D = window.DopaGuard, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'dg-row', style: { gap: 24 } },
+    h(D.Spinner, null),
+    h('span', { className: 'dg-body' }, 'Reading your usage…'),
+    h(D.Button, { size: 'sm', loading: true }, 'Saving')));
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!-- @dsCard group="Feedback" height=400 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Notification — preview</title></head>
+<body>
+<div id="root" class="dg-root"></div>
+<script>
+  var D = window.DopaGuard, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'dg-stack', style: { maxWidth: 400 } },
+    h(D.Notification, { title: 'Morning Lock ends in 10 min', body: 'Nice start. Instagram and TikTok unlock at 9:00 AM.', time: '8:50 AM', actions: [{ label: 'Extend 30 min' }, { label: 'Dismiss' }] }),
+    h(D.Notification, { title: 'You spent 2h 10m on TikTok today', body: 'Add it to your limited apps?', time: '9:40 PM', actions: [{ label: 'Add' }, { label: 'Not now' }, { label: 'It\'s useful' }] }),
+    h(D.Notification, { variant: 'banner', icon: 'check-circle', body: 'Task done. Score +3 today.', actionLabel: 'Undo' })));
+</script>
+</body>
+</html>

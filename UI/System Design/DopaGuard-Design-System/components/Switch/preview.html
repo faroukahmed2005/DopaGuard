@@ -1,0 +1,21 @@
+<!-- @dsCard group="Controls" height=190 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Switch — preview</title></head>
+<body>
+<div id="root" class="dg-root"></div>
+<script>
+  var D = window.DopaGuard, h = React.createElement;
+  function Demo() {
+    var a = React.useState(true), b = React.useState(false);
+    return h('div', { className: 'dg-stack', style: { maxWidth: 380 } },
+      h(D.Card, null,
+        h(D.Switch, { label: 'Morning Lock', description: 'Lock social apps until 9:00 AM', checked: a[0], onChange: a[1] }),
+        h('div', { style: { height: 1, background: 'var(--line)', margin: '8px 0' } }),
+        h(D.Switch, { label: 'Daily limit reminders', description: 'Nudge me at 80% of my limit', checked: b[0], onChange: b[1] })),
+      h('div', { style: { display: 'flex', gap: 12 } }, h(D.Switch, { ariaLabel: 'On, disabled', checked: true, disabled: true }), h(D.Switch, { ariaLabel: 'Off, disabled', checked: false, disabled: true })));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!-- @dsCard group="Feedback" height=200 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>ProgressBar — preview</title></head>
+<body>
+<div id="root" class="dg-root"></div>
+<script>
+  var D = window.DopaGuard, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'dg-stack', style: { maxWidth: 380, gap: 16 } },
+    h(D.ProgressBar, { value: 3, max: 5, label: 'Today\'s tasks', valueLabel: '3 of 5' }),
+    h(D.ProgressBar, { value: 62, label: 'Limited apps today', valueLabel: '56m / 1h 30m' }),
+    h(D.ProgressBar, { value: 86, label: 'Limited apps today · 80% warning', valueLabel: '1h 17m / 1h 30m', tone: 'moderate' }),
+    h(D.ProgressBar, { value: 80, max: 180, label: 'Games', valueLabel: '1h 20m / 3h' }),
+    h(D.ProgressBar, { value: 25, max: 60, label: 'Other apps', valueLabel: '25m / 1h' }),
+    h(D.ProgressBar, { value: 4, max: 7, size: 'sm', label: '7-day challenge', valueLabel: 'Day 4' })));
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!-- @dsCard group="Overlays" height=660 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>SurveySheet — preview</title></head>
+<body>
+<div id="root" class="dg-root"></div>
+<script>
+  var D = window.DopaGuard, h = React.createElement;
+  function Demo() {
+    var a = React.useState(['mixed', null]), hp = React.useState(null);
+    return h('div', { className: 'dg-phone', style: { height: 640 } },
+      h(D.BottomSheet, { inline: true, title: 'How did today feel?', description: 'Three quick taps. Every one is optional.',
+        actions: [h(D.Button, { key: 1, variant: 'primary', fullWidth: true }, 'Done'), h(D.Button, { key: 2, variant: 'text' }, 'Skip')] },
+        h('div', { style: { marginBottom: 24 } }, h(D.SurveySheet, { apps: [{ app: 'TikTok', time: '1h 12m', value: a[0][0] }, { app: 'YouTube', time: '34m', value: a[0][1] }], onAnswer: function (i, v) { var n = a[0].slice(); n[i] = v; a[1](n); }, askHelping: true, helping: hp[0], onHelping: hp[1] }))));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>

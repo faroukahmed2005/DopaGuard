@@ -1,0 +1,48 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>DopaGuard — cover</title>
+<style>
+  html, body { margin: 0; background: var(--bg); }
+  .cv { position: relative; width: 960px; height: 288px; overflow: hidden; background: var(--bg); }
+  .cv svg { position: absolute; inset: 0; }
+  .cadet { fill: var(--palette-space-cadet); }
+  .tan { fill: var(--palette-tan); }
+  .coffee { fill: var(--palette-coffee); }
+  .slate { fill: var(--palette-slate-gray); }
+  .caput { fill: var(--palette-caput-mortuum); }
+  .r-lg { rx: var(--radius-lg); }
+  .r-md { rx: var(--radius-md); }
+  .disc { rx: 36px; }
+  .arc { fill: none; stroke-width: var(--score-ring-stroke); stroke-linecap: round; }
+  .arc.t { stroke: var(--palette-tan); }
+  .arc.s { stroke: var(--palette-slate-gray); }
+  .txt { position: absolute; left: 48px; bottom: 40px; max-width: 440px; }
+  .name { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 84px; line-height: .92; letter-spacing: -1.5px; font-variation-settings: 'opsz' 144; color: var(--text); }
+  .tag { margin: 16px 0 0; font: 500 14px/20px var(--font-body); color: var(--text-muted); }
+</style></head>
+<body>
+<div class="cv">
+  <!--
+    blocks: palette-space-cadet 288x288 slab (bleeds top/right/bottom) · palette-tan 160x144 (radius-lg) · palette-coffee 72x80 (radius-md) · palette-caput-mortuum 72px disc (small: it means "at risk")
+    arrangement: one tall slab with satellites to its left, everything right of x=480
+    pattern: literal motif — the focus ring. Four quarter arcs centred on the slab's corner, stroke = score-ring-stroke, tan/slate alternating, echoing the D-ring mark and the score ring
+    scales: gaps space-4 (16) / space-6 (24), radius-md, radius-lg, ring step 48 (space-12)
+  -->
+  <svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+    <rect class="cadet" x="672" y="-24" width="312" height="336"/>
+    <rect class="tan r-lg" x="496" y="24" width="160" height="144"/>
+    <rect class="coffee r-md" x="496" y="184" width="72" height="80"/>
+    <rect class="caput disc" x="584" y="188" width="72" height="72"/>
+    <path class="arc t" d="M960 72 A216 216 0 0 0 744 288"/>
+    <path class="arc s" d="M960 120 A168 168 0 0 0 792 288"/>
+    <path class="arc t" d="M960 168 A120 120 0 0 0 840 288"/>
+    <path class="arc s" d="M960 216 A72 72 0 0 0 888 288"/>
+  </svg>
+  <div class="txt">
+    <p class="name">DopaGuard</p>
+    <p class="tag">Calm tools for a calmer phone. Less scrolling, more you.</p>
+  </div>
+</div>
+</body>
+</html>

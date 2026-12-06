@@ -1,0 +1,14 @@
+<!-- @dsCard group="Brand" height=170 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>AppIcon — preview</title></head>
+<body>
+<div id="root" class="dg-root"></div>
+<script>
+  var D = window.DopaGuard, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'dg-row', style: { gap: 24, alignItems: 'flex-end' } },
+    h(D.AppIcon, { size: 108 }), h(D.AppIcon, { size: 72, shape: 'circle' }), h(D.AppIcon, { size: 48 }),
+    h('div', { style: { marginLeft: 16 } }, h(D.Logo, { size: 40 }))));
+</script>
+</body>
+</html>

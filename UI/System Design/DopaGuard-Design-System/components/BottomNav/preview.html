@@ -1,0 +1,16 @@
+<!-- @dsCard group="Navigation" height=110 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>BottomNav — preview</title></head>
+<body>
+<div id="root" class="dg-root"></div>
+<script>
+  var D = window.DopaGuard, h = React.createElement;
+  function Demo() {
+    var s = React.useState('home');
+    return h('div', { className: 'dg-phone', style: { paddingTop: 16 } }, h(D.BottomNav, { active: s[0], onChange: s[1] }));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>

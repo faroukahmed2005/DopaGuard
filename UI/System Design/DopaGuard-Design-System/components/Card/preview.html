@@ -1,0 +1,16 @@
+<!-- @dsCard group="Surfaces" height=200 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Card — preview</title></head>
+<body>
+<div id="root" class="dg-root"></div>
+<script>
+  var D = window.DopaGuard, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'dg-stack', style: { maxWidth: 380 } },
+    h(D.Card, { title: 'Morning Lock', trailing: h(D.Icon, { name: 'sun-horizon', color: 'var(--secondary)' }) },
+      h('p', { className: 'dg-body' }, 'Social apps stay locked until 9:00 AM. Start the day on your terms.')),
+    h(D.Card, { variant: 'outlined', title: 'Daily limit', trailing: h('span', { className: 'dg-caption' }, '1h 30m') },
+      h(D.ProgressBar, { value: 62, label: 'Used today', valueLabel: '56m of 1h 30m', tone: 'healthy' }))));
+</script>
+</body>
+</html>

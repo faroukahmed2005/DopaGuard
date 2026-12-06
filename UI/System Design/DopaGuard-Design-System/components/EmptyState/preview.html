@@ -1,0 +1,13 @@
+<!-- @dsCard group="Feedback" height=340 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>EmptyState — preview</title></head>
+<body>
+<div id="root" class="dg-root"></div>
+<script>
+  var D = window.DopaGuard, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'dg-stack', style: { maxWidth: 380 } },
+    h(D.Card, null, h(D.EmptyState, { icon: 'check-square', title: 'No tasks yet', body: 'Add one small thing to do instead of opening an app.', action: h(D.Button, { variant: 'primary', size: 'sm', icon: 'plus' }, 'Add a task') }))));
+</script>
+</body>
+</html>

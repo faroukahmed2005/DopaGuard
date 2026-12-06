@@ -1,0 +1,12 @@
+<!-- @dsCard group="Brand" height=580 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>SplashScreen — preview</title></head>
+<body>
+<div id="root" class="dg-root"></div>
+<script>
+  var D = window.DopaGuard, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'dg-phone' }, h(D.SplashScreen, { loading: true })));
+</script>
+</body>
+</html>
