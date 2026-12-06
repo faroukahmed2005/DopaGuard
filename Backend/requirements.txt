@@ -1,0 +1,17 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+sqlalchemy>=2.0
+pydantic>=2.7
+
+# The ML team's model (ML/final_model.joblib) — same versions it was saved with
+scikit-learn==1.9.1
+lightgbm==4.7.0
+numpy==2.4.4
+pandas==3.1.1
+joblib
+
+# MySQL later:  pymysql>=1.1
+
+# tests
+pytest>=8
+httpx>=0.27
