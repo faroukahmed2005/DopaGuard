@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_description">DopaGuard counts how often you scroll in each app and notices when a limited app opens. It never reads what is on your screen or what you type.</string>
+</resources>
