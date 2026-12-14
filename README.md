@@ -1,6 +1,68 @@
-# DopaGuard
+<p align="center">
+  <img src="UI/System%20Design/DopaGuard-Design-System/assets/Logos/dopaguard-app-icon.svg" width="120" alt="DopaGuard logo">
+</p>
 
-**Less scrolling, more you.** DopaGuard is an Android app that tracks phone use on the device, spots "rabbit-hole" sessions with a machine-learning model, and gently limits addictive apps (Morning Lock, daily limits that taper down, Focus Mode, gaming cap, daily challenges).
+<h1 align="center">DopaGuard</h1>
+
+<p align="center"><b>Less scrolling, more you.</b></p>
+
+<p align="center">An Android app that helps you take back the time you lose to endless feeds.</p>
+
+---
+
+## The idea
+
+Social media, short videos and games are built to keep you scrolling. Every swipe gives a small hit of **dopamine**, so you keep going and an hour disappears. These are called "rabbit holes". Most screen-time apps only show you a number at the end of the day, or put a hard block on an app that you switch off after two days.
+
+DopaGuard works differently:
+
+1. **It learns your habits first.** For the first 3 days it only watches. No locks, no limits.
+2. **It recognises rabbit holes.** A machine-learning model reads each phone session (how long it lasted, how fast you scrolled, how often you switched apps, the time of day, notifications…) and estimates how likely it was mindless scrolling.
+3. **It guides you, a little every day.** Instead of cutting you off, it lowers your daily limit step by step. It goes easier when you struggle and rewards you when you do well.
+
+### The name
+
+**Dopa** + **Guard**: it guards your **dopamine**, and so your attention and your time, against apps designed to capture it.
+
+### The logo
+
+The mark is a **"D" shaped like a ring**: a protective circle around your attention. It uses the two brand colours, **Tan `#D5B893`** on **Space Cadet `#25344F`**, which are also the app's colours in light and dark mode. All logo files (app icon, Android adaptive icon, splash, monochrome) are in [`UI/System Design/DopaGuard-Design-System/assets/Logos/`](UI/System%20Design/DopaGuard-Design-System/assets/Logos/).
+
+---
+
+## How it works for you (as a user)
+
+<p align="center">
+  <img src="UI/Screens/02%20Welcome%201%20%C2%B7%20Light.png" width="180" alt="Welcome">
+  <img src="UI/Screens/06%20Dashboard%20normal%20%C2%B7%20Light.png" width="180" alt="Dashboard">
+  <img src="UI/Screens/08%20Lock%20morning%20%C2%B7%20Light.png" width="180" alt="Morning Lock">
+  <img src="UI/Screens/09%20Challenges%20not%20done%20%C2%B7%20Light.png" width="180" alt="Challenges">
+</p>
+
+**Day 1: setup (2 minutes).** Install the app, read what is collected and agree, then grant the permissions. Pick the apps that take your time (TikTok, Instagram, YouTube, games…) and set your usual wake and sleep times. DopaGuard only counts *how* you use apps: which app, for how long, how much you scroll. It never sees what is on your screen, your messages or your accounts.
+
+**Days 1–3: learning.** Use your phone as usual. The dashboard shows "Learning your habits — day X of 3" while DopaGuard builds your baseline.
+
+**From day 4: your daily plan.** Every morning you get a plan for the day:
+
+| Feature | What you see |
+|---|---|
+| **Focus Score** (0–100) | One number for how healthy yesterday was: Healthy, Moderate or At risk. It comes from the ML model's rabbit-hole estimate for your sessions. |
+| **Morning Lock** | When you wake up, your limited apps stay locked until you plan your day: add **3 tasks** and they unlock. If you don't, they unlock by themselves after at most 3 hours. |
+| **Daily limit that tapers** | Your limited apps share a daily time limit. It goes down by **5–15 %** a day depending on how you did, never below 30 minutes. If you are struggling it goes down more slowly. After 3 good days in a row (Focus Score ≥ 80) you get 5 % back as a reward. You get a warning at 80 % of the limit. |
+| **Lock screen + "I need it now"** | When the limit is reached the app locks. If you really need it, you can unlock it for 10 minutes after a 30-second pause to rethink, up to 3 times a day. |
+| **Tasks + Smart order** | A simple to-do list. *Smart order* lays your tasks out across the day between your wake and sleep times. |
+| **Daily challenges** | One small challenge a day (for example a 20-minute walk without your phone, or a meal with the phone in another room) to build better habits. |
+| **Focus Mode** | For hard days: stricter rules, only 1 emergency unlock, and apps that are eating your time get added to the limited list automatically. |
+| **Gaming Mode** | For gamers: games can use up to ¾ of your daily time and ¼ is always kept for your other apps. DopaGuard suggests it when games take most of your time. |
+| **Evening survey** | A few short questions each evening ("Is DopaGuard helping?"). Your answers help improve the model. |
+| **Privacy controls** | In Settings: pause tracking, choose trusted apps that are never locked, export your data, or delete everything. |
+
+> The Focus Score is an estimate of usage patterns, not a medical or psychological diagnosis. DopaGuard is a university course project.
+
+---
+
+## What's in this repository
 
 This repository holds the whole project:
 
