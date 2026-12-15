@@ -101,7 +101,7 @@ This repository holds the whole project:
 | Database | `DATABASE_URL` in `Backend/.env` | `sqlite:///dopaguard.db` (file inside `Backend/`) |
 | Model file | `MODEL_PATH` in `Backend/.env` | `../ML/final_model.joblib` |
 | Scroll reference | `S_REF` in `Backend/.env` | `30` |
-| Server URL used by the app | `--dart-define=API_URL=...` at build time, or in the app: Settings → Server URL | empty |
+| Server URL used by the app | `Flutter/lib/core/config/app_config.dart`, or `--dart-define=API_URL=...` at build time | the Railway server |
 
 ---
 
@@ -203,21 +203,17 @@ cd Flutter
 flutter pub get
 ```
 
-Run it on a connected phone or emulator, pointing it at your backend:
+Run it on a connected phone or emulator, or build an APK to install on any phone.
+The app talks to the server on Railway (`https://dopaguard-backend-production.up.railway.app/api/v1`):
 
 ```bash
-flutter run --dart-define=API_URL=https://<your-domain>/api/v1
+flutter run
+flutter build apk --release
 ```
 
-Or build an APK to install on any phone:
-
-```bash
-flutter build apk --release --dart-define=API_URL=https://<your-domain>/api/v1
-```
+To use another server (for example your own laptop behind a tunnel), add `--dart-define=API_URL=https://<your-domain>/api/v1`.
 
 The APK is written to `build/app/outputs/flutter-apk/app-release.apk`.
-
-If the URL changes later, you don't need to rebuild: in the app go to **Settings → Server URL**, save, then close and reopen the app.
 
 ### First launch on the phone
 
@@ -285,7 +281,7 @@ Open the folder directly, nothing to install:
 |---|---|
 | Backend log says `ML model not found` | Keep `ML/` next to `Backend/`, or set `MODEL_PATH` in `Backend/.env` to the full path of `final_model.joblib`. |
 | Error or warning loading the model | Install exactly the versions in `Backend/requirements.txt` in a fresh virtual environment. |
-| App shows no data / "server offline" | Check Settings → Server URL ends with `/api/v1`, the tunnel is running, and `https://<domain>/api/v1/health` opens on the phone. |
+| App shows no data / "server offline" | Check the server is up (Railway, or your tunnel if you built with `API_URL`) and `https://<domain>/api/v1/health` opens on the phone. |
 | `http://<pc-ip>:8000` does not work from the phone | Expected: Android blocks plain HTTP. Use the HTTPS tunnel from step 2. |
 | Accessibility permission is greyed out | App info → ⋮ → Allow restricted settings. |
 | Tracking stops after a while | Disable battery optimisation for DopaGuard and allow autostart (Huawei, Xiaomi, Samsung). |

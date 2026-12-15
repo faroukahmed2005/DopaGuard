@@ -43,7 +43,7 @@ class _DopaGuardAppState extends State<DopaGuardApp> {
       value: widget.services,
       child: MultiBlocProvider(
         providers: [
-          BlocProvider(create: (_) => SettingsCubit(widget.services.device, widget.services.plan, widget.services.connection)),
+          BlocProvider(create: (_) => SettingsCubit(widget.services.device, widget.services.plan)),
           onboardingProvider(widget.services),
         ],
 

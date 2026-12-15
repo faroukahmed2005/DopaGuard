@@ -13,9 +13,10 @@ cd ..\Backend
 
 ## 2. ابني الـ APK على الـ URL ده
 ```bash
-flutter build apk --release --dart-define=API_URL=https://<domain>/api/v1
+flutter build apk --release   # السيرفر اللي على Railway
+# سيرفر تاني: --dart-define=API_URL=https://<domain>/api/v1
 ```
-الملف هيبقى في `build\app\outputs\flutter-apk\app-release.apk`. ولو الـ URL اتغير بعدين، تقدر تغيّره من جوه الـ app: Settings → Server URL، وبعدها تقفل الـ app وتفتحه تاني.
+الملف هيبقى في `build\app\outputs\flutter-apk\app-release.apk`. 
 
 ## 3. أول تشغيل
 1. Welcome → Consent → Agree.
@@ -26,7 +27,7 @@ flutter build apk --release --dart-define=API_URL=https://<domain>/api/v1
 ## 4. تتأكد إزاي إنه شغال
 - على السيرفر: افتح `/docs` وجرب `GET /dashboard` بالـ `X-Device-Id`، أو شغّل `scripts\export.py` وشوف `phone_sessions.csv`. لازم كل screen session يكون ليها `p_rabbit_hole` من الموديل.
 - الـ Home بيبيّن Focus Score حقيقي، ومكتوب تحته "Estimated by: ML model".
-- لو مفيش داتا وصلت: اتأكد إن الـ Server URL صح في الـ Settings، وإن الـ notification "DopaGuard is on" موجودة.
+- لو مفيش داتا وصلت: اتأكد إن السيرفر شغال (`/api/v1/health`)، وإن الـ notification "DopaGuard is on" موجودة.
 
 ## 5. السيناريوهات (ملف 07، M1–M8)
 | # | تعمل إيه | المتوقع |

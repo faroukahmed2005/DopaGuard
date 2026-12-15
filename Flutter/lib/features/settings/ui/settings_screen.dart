@@ -26,7 +26,6 @@ class SettingsScreen extends StatefulWidget {
 
 class _SettingsScreenState extends State<SettingsScreen> {
   DayPlan? _plan;
-  bool? _online;
 
   @override
   void initState() {
@@ -37,13 +36,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Future<void> _refresh() async {
     final cubit = context.read<SettingsCubit>();
     final plan = await cubit.todayPlan();
-    final online = await cubit.serverOnline();
-    if (mounted) {
-      setState(() {
-        _plan = plan;
-        _online = online;
-      });
-    }
+    if (mounted) setState(() => _plan = plan);
   }
 
   SettingsCubit get _cubit => context.read<SettingsCubit>();
@@ -125,25 +118,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
         useRootNavigator: true,
         builder: (ctx) => BlocProvider.value(value: _cubit, child: const _WakeSheet()),
       );
-
-  Future<void> _editServer(DeviceSettings s) async {
-    final ctrl = TextEditingController(text: s.apiUrl);
-    final url = await showDialog<String>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text('Server URL', style: DgText.display(size: 22, height: 28, color: ctx.dg.text)),
-        content: TextField(controller: ctrl, keyboardType: TextInputType.url, autofocus: true),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
-          TextButton(onPressed: () => Navigator.pop(ctx, ctrl.text.trim()), child: const Text('Save')),
-        ],
-      ),
-    );
-    if (url != null && url.isNotEmpty) {
-      _cubit.setApiUrl(url);
-      _snack('Saved. Restart the app to connect to the new server.');
-    }
-  }
 
   Future<void> _deleteAll() async {
     final ok = await showDgConfirm(
@@ -290,17 +264,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
             ]),
             _Group('About', [
-              _Row(
-                icon: PhosphorIconsRegular.globe,
-                title: 'Server URL',
-                value: s.apiUrl.isEmpty ? 'Not set' : (Uri.tryParse(s.apiUrl)?.authority ?? s.apiUrl),
-                onTap: () => _editServer(s),
-              ),
-              _Row(
-                icon: PhosphorIconsRegular.lightning,
-                title: 'Smart features',
-                value: _online == null ? '…' : (_online! ? 'Online' : 'Offline'),
-              ),
               _Row(icon: PhosphorIconsRegular.info, title: 'App version', desc: AppConfig.appVersion),
             ]),
           ]),

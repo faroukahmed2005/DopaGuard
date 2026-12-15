@@ -22,7 +22,6 @@ class DeviceSettings {
     this.baselineMin,
     this.theme = ThemeMode.system,
     this.trackingPaused = false,
-    this.apiUrl = AppConfig.defaultApiUrl,
   });
 
   final List<String> trackedPackages;
@@ -40,7 +39,6 @@ class DeviceSettings {
 
   // Phone only.
   final bool trackingPaused;
-  final String apiUrl;
 
   /// Limited apps = the user's apps + Focus Mode's (file 01 `is_fast_app`).
   List<String> get limitedPackages => {...trackedPackages, ...autoAddedPackages}.toList();
@@ -64,7 +62,6 @@ class DeviceSettings {
     int? baselineMin,
     ThemeMode? theme,
     bool? trackingPaused,
-    String? apiUrl,
   }) =>
       DeviceSettings(
         trackedPackages: trackedPackages ?? this.trackedPackages,
@@ -80,7 +77,6 @@ class DeviceSettings {
         baselineMin: baselineMin ?? this.baselineMin,
         theme: theme ?? this.theme,
         trackingPaused: trackingPaused ?? this.trackingPaused,
-        apiUrl: apiUrl ?? this.apiUrl,
       );
 
   /// Body for `PATCH /devices/me` (server fields only).
@@ -102,7 +98,6 @@ class DeviceSettings {
         'gaming_mode': gamingMode,
         'baseline_min': baselineMin,
         'tracking_paused': trackingPaused,
-        'api_url': apiUrl,
       };
 
   factory DeviceSettings.fromJson(Map<String, dynamic> j, {DeviceSettings? local}) => DeviceSettings(
@@ -119,7 +114,6 @@ class DeviceSettings {
         baselineMin: j['baseline_min'] as int?,
         theme: ThemeMode.values.firstWhere((t) => t.name == j['theme'], orElse: () => ThemeMode.system),
         trackingPaused: j['tracking_paused'] as bool? ?? local?.trackingPaused ?? false,
-        apiUrl: j['api_url'] as String? ?? local?.apiUrl ?? AppConfig.defaultApiUrl,
       );
 }
 

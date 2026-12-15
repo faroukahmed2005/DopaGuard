@@ -2,23 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/config/rules_config.dart';
-import '../../../core/network/connection_repository.dart';
 import '../../../core/utils/format.dart';
 import '../../plan/data/plan_repository.dart';
 import '../data/device_repository.dart';
 
 /// App-wide device settings (theme, modes, app lists). Lives above the router.
 class SettingsCubit extends Cubit<DeviceSettings> {
-  SettingsCubit(this._repo, this._plan, this._connection) : super(_repo.current);
+  SettingsCubit(this._repo, this._plan) : super(_repo.current);
 
   final DeviceRepository _repo;
   final PlanRepository _plan;
-  final ConnectionRepository _connection;
 
   /// Today's plan (limit, baseline) for the Settings rows.
   Future<DayPlan> todayPlan() => _plan.today();
 
-  Future<bool> serverOnline() => _connection.isServerOnline();
 
   Future<void> _save(DeviceSettings s) async {
     emit(s);
@@ -61,7 +58,6 @@ class SettingsCubit extends Cubit<DeviceSettings> {
   void setSleep(TimeOfDay t) => _save(state.copyWith(sleepFixed: () => toHhMm(t)));
 
   void setPaused(bool v) => _save(state.copyWith(trackingPaused: v));
-  void setApiUrl(String url) => _save(state.copyWith(apiUrl: url));
 
   Future<void> deleteAll() async {
     await _repo.deleteAll();

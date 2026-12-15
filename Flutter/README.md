@@ -11,11 +11,11 @@ ML/final_model.joblib  ←  Backend (FastAPI)  ⇄  this app (Flutter + native K
 
 ```bash
 flutter pub get
-flutter build apk --release --dart-define=API_URL=https://<your-tunnel>/api/v1
+flutter build apk --release        # talks to the Railway server
 flutter test
 ```
 
-The server URL can also be changed in the app: Settings → Server URL (restart the app after).
+Another server: add `--dart-define=API_URL=https://<server>/api/v1`.
 Integration test against a running backend:
 `flutter test test/api_integration_test.dart --dart-define=API_URL=http://localhost:8000/api/v1`
 

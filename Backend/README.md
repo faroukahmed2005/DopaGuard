@@ -14,7 +14,7 @@ python -m venv .venv                       # once
 
 - Docs + try every endpoint: <http://localhost:8000/docs>
 - Base URL for the app: `http://<pc-ip>:8000/api/v1` on the same Wi-Fi, or the tunnel URL
-  (`cloudflared tunnel --url http://localhost:8000` / ngrok) → put it in the app's Settings → Server URL.
+  (`cloudflared tunnel --url http://localhost:8000` / ngrok) → build the app with `--dart-define=API_URL=<that URL>/api/v1`.
 - Tests: `.venv\Scripts\python -m pytest -q` (32 tests: file 04 worked examples + every endpoint).
 - ML export: `.venv\Scripts\python scripts\export.py --from 2026-11-01 --out exports` → CSVs with file 01 columns.
 

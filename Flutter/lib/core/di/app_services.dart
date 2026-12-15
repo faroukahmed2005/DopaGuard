@@ -5,6 +5,7 @@ import '../../features/plan/data/plan_repository.dart';
 import '../../features/settings/data/device_repository.dart';
 import '../../features/survey/data/survey_repository.dart';
 import '../../features/tasks/data/tasks_repository.dart';
+import '../config/app_config.dart';
 import '../network/api_client.dart';
 import '../network/connection_repository.dart';
 import '../platform/platform_service.dart';
@@ -37,7 +38,7 @@ class AppServices {
   Future<void> pushNativeConfig([DeviceSettings? s]) async {
     final d = s ?? device.current;
     await platform.configure(
-      apiUrl: d.apiUrl,
+      apiUrl: AppConfig.apiUrl,
       deviceId: store.deviceId,
       tracked: d.limitedPackages.where((p) => !d.trustedPackages.contains(p)).toList(),
       wakeFixed: d.wakeMode == 'fixed' ? d.wakeFixed : null,
@@ -57,9 +58,7 @@ class AppServices {
     final store = await LocalStore.open();
     final platform = PlatformService();
     await platform.installedApps(); // names + games cache
-    final saved = store.getJson('device_settings');
-    final apiUrl = saved is Map<String, dynamic> ? DeviceSettings.fromJson(saved).apiUrl : DeviceSettings().apiUrl;
-    final services = AppServices._(store, platform, ApiClient(baseUrl: apiUrl, deviceId: () => store.deviceId));
+    final services = AppServices._(store, platform, ApiClient(baseUrl: AppConfig.apiUrl, deviceId: () => store.deviceId));
     await services.device.load();
     return services;
   }
