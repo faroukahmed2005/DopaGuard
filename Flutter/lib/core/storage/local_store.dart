@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 
+import '../config/app_config.dart';
+
 /// Small key-value store on the phone.
 /// (Raw events, sessions and the upload queue live in the native SQLite database, Store.kt.)
 class LocalStore {
@@ -22,7 +24,7 @@ class LocalStore {
   Future<String> ensureDeviceId() async {
     final existing = deviceId;
     if (existing != null) return existing;
-    final id = const Uuid().v4();
+    final id = AppConfig.fixedDeviceId.isNotEmpty ? AppConfig.fixedDeviceId : const Uuid().v4();
     await _prefs.setString(_kDeviceId, id);
     await _prefs.setString(_kInstallDate, DateTime.now().toIso8601String());
     return id;
