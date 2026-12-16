@@ -235,14 +235,22 @@ class _LimitCard extends StatelessWidget {
   }
 }
 
-class _ChartCard extends StatelessWidget {
+class _ChartCard extends StatefulWidget {
   const _ChartCard({required this.days});
 
   final List<DayScore> days;
 
   @override
+  State<_ChartCard> createState() => _ChartCardState();
+}
+
+class _ChartCardState extends State<_ChartCard> {
+  int? _selected; // tapped point (index in points): its tooltip stays until another tap
+
+  @override
   Widget build(BuildContext context) {
     final c = context.dg;
+    final days = widget.days;
     final points = <FlSpot>[
       for (var i = 0; i < days.length; i++)
         if (days[i].focusScore != null) FlSpot(i.toDouble(), days[i].focusScore!.toDouble()),
@@ -250,6 +258,20 @@ class _ChartCard extends StatelessWidget {
     // Day 1: only today exists → empty state.
     final hasChart = points.length >= 2;
     final labels = chartDayLabels(days);
+    final bar = LineChartBarData(
+      spots: points,
+      color: c.primary,
+      barWidth: 2.5,
+      isCurved: false,
+      dotData: FlDotData(
+        getDotPainter: (spot, _, _, index) => FlDotCirclePainter(
+          radius: index == points.length - 1 ? 5 : 3,
+          color: c.primary,
+          strokeWidth: 2,
+          strokeColor: c.surface,
+        ),
+      ),
+    );
     return DgCard(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
@@ -277,29 +299,41 @@ class _ChartCard extends StatelessWidget {
                   gridData: const FlGridData(show: false),
                   borderData: FlBorderData(show: true, border: Border(bottom: BorderSide(color: c.line))),
                   titlesData: const FlTitlesData(show: false),
-                  lineTouchData: const LineTouchData(enabled: false),
+                  // Tap (or hold) a point → its day and Focus Score.
+                  lineTouchData: LineTouchData(
+                    handleBuiltInTouches: false,
+                    touchCallback: (event, response) {
+                      if (event is! FlTapUpEvent) return;
+                      final i = response?.lineBarSpots?.firstOrNull?.spotIndex;
+                      setState(() => _selected = (i == null || i == _selected) ? null : i);
+                    },
+                    touchTooltipData: LineTouchTooltipData(
+                      getTooltipColor: (_) => c.raised,
+                      tooltipBorder: BorderSide(color: c.lineStrong),
+                      tooltipBorderRadius: BorderRadius.circular(10),
+                      fitInsideHorizontally: true,
+                      fitInsideVertically: true,
+                      getTooltipItems: (spots) => [
+                        for (final s in spots)
+                          LineTooltipItem(
+                            '${labels[s.x.toInt()]}\n',
+                            DgText.caption(color: c.muted),
+                            children: [TextSpan(text: '${s.y.round()}', style: DgText.label(color: c.text))],
+                          ),
+                      ],
+                    ),
+                  ),
                   rangeAnnotations: RangeAnnotations(horizontalRangeAnnotations: [
                     HorizontalRangeAnnotation(y1: 61, y2: 100, color: c.soft),
                   ]),
                   extraLinesData: ExtraLinesData(horizontalLines: [
                     HorizontalLine(y: 61, color: c.lineStrong, strokeWidth: 1, dashArray: [4, 4]),
                   ]),
-                  lineBarsData: [
-                    LineChartBarData(
-                      spots: points,
-                      color: c.primary,
-                      barWidth: 2.5,
-                      isCurved: false,
-                      dotData: FlDotData(
-                        getDotPainter: (spot, _, _, index) => FlDotCirclePainter(
-                          radius: index == points.length - 1 ? 5 : 3,
-                          color: c.primary,
-                          strokeWidth: 2,
-                          strokeColor: c.surface,
-                        ),
-                      ),
-                    ),
+                  showingTooltipIndicators: [
+                    if (_selected != null && _selected! < points.length)
+                      ShowingTooltipIndicators([LineBarSpot(bar, 0, points[_selected!])]),
                   ],
+                  lineBarsData: [bar],
                 ),
               ),
             ),
