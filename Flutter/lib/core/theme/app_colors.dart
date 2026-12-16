@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// DopaGuard design tokens (design_system_summary.md).
-/// Read them in widgets with `context.dg` (see [DgColorsX]).
 @immutable
 class DgColors extends ThemeExtension<DgColors> {
   const DgColors({

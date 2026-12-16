@@ -3,7 +3,6 @@ import 'package:google_fonts/google_fonts.dart';
 
 import 'app_colors.dart';
 
-/// Type scale from the design system. Fraunces for display, Inter for the rest.
 class DgText {
   DgText._();
 

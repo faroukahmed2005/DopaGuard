@@ -1,7 +1,3 @@
-/// Constants from file 04 §12.
-/// The phone only enforces the live ones (bypass, morning lock, warnings, wake,
-/// gaming). The scoring/tapering ones are here so the Dart unit tests can check
-/// the worked examples; the server is the source of truth for those.
 class RulesConfig {
   RulesConfig._();
 

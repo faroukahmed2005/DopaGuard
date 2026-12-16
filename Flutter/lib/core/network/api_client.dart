@@ -1,7 +1,5 @@
 import 'package:dio/dio.dart';
 
-/// Thin client for the FastAPI server endpoints (file 03).
-/// Repositories turn these JSON maps into models; UI never touches this.
 class ApiClient {
   ApiClient({required String baseUrl, required String? Function() deviceId})
       : _dio = Dio(BaseOptions(

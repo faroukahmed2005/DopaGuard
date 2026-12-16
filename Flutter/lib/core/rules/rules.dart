@@ -2,8 +2,6 @@ import 'dart:math' as math;
 
 import '../config/rules_config.dart';
 
-/// Gaming Mode split (file 04 §5b) — used to show the two bars and the popup numbers.
-/// Every other rule (scores, tapering, Smart order) runs on the server.
 class GamingSplit {
   const GamingSplit({required this.gamesCapMin, required this.othersReservedMin, required this.gamesLeftMin, required this.othersLeftMin});
 

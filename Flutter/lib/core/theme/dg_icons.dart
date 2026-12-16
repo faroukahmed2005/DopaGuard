@@ -1,9 +1,5 @@
 import 'package:flutter/widgets.dart';
 
-// Phosphor icons used by DopaGuard (subset of phosphor_flutter 2.1.0, MIT).
-// phosphor_flutter subclasses IconData, which Flutter 3.47 made final, so the
-// glyphs are bundled from assets/fonts and declared here as plain IconData.
-
 abstract final class PhosphorIconsRegular {
   static const arrowLeft = IconData(0xe058, fontFamily: 'PhosphorRegular');
   static const arrowRight = IconData(0xe06c, fontFamily: 'PhosphorRegular');
